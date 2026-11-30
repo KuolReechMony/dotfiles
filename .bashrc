@@ -24,6 +24,9 @@ if [ -d ~/.bashrc.d ]; then
 fi
 unset rc
 
+# Initialize starship on each shell
+eval "$(starship init bash)"
+
 # Initialize zoxide on each shell
 eval "$(zoxide init bash)"
 
