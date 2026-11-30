@@ -27,4 +27,4 @@ style = 'red'
 # Memory
 [memory_usage]
 disabled = false # Module is disabled by default
-threshhold = 80 # Hide memory usage unless it exceeds threshold
+threshold = 80 # Hide memory usage unless it exceeds threshold
