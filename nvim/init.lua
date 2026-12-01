@@ -1,14 +1,72 @@
 
--- Set leaderkey to 'C-\'
+local opt = vim.opt
+
+-- Leader = Space
 vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
--- Toogle line numbers
-vim.opt.number = true --absolute
-vim.wo.relativenumber = true -- relative
+-- Options
+opt.number = true -- absolute line numbers
+vim.wo.relativenumber = true -- cursor-centered line numbers
+opt.cursorline = true -- highlight line with cursor
+opt.scrolloff = 10 -- cursor stops N lines from the end
 
--- Highlight entire line that the cursor is on
-vim.opt.cursorline = true
+opt.signcolumn = "yes" -- reserves left col so that text doesn't shift when diagnostics appear
+opt.wrap = false
 
--- Toogle max number of lines from the top or bottom of the file that
--- the cursor stops stops scrolling when reached
-vim.opt.scrolloff = 10
+opt.expandtab = true
+opt.shiftwidth = 4 -- width of 1 indent level
+opt.tabstop = 4 -- display width of an existing tab char
+opt.softtabstop = 4 -- cols moved by Tab and Backspace while typing
+
+opt.ignorecase = true
+opt.smartcase = true -- case-sensitive search only when search contains a capital
+opt.hlsearch = true -- highlight searches
+
+opt.splitright = true
+opt.splitbelow = true
+
+opt.clipboard = "unnamedplus" -- needs wl-clipboard on Wayland
+opt.mouse = "" -- disable mouse support
+
+local map = vim.keymap.set
+
+-- Keymaps
+map("n", "<C-e>", "<cmd>Explore<CR>", { desc = "Open file explorer" })
+map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
+map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
+map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
+map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+
+-- Themes
+vim.pack.add({"https://github.com/sainnhe/gruvbox-material.git"})
+vim.cmd("colorscheme gruvbox-material")
+
+-- LSP
+vim.lsp.config("rust_analyzer", {
+    cmd = { "rust-analyzer" },
+    filetypes = { "rust" },
+    root_markers = { "Cargo.toml", "rust-project.json", ".git" },
+    settings = {
+        ["rust-analyzer"] = {
+            check = { command = "clippy" }, -- runs on save
+        },
+    },
+})
+
+vim.lsp.enable("rust_analyzer")
+
+vim.diagnostic.config ({
+    virtual_text = true,
+    severity_text = true,
+    float = { border = "rounded" },
+})
+
+
+-- Runs only in buffers where a server has attached
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(ev)
+        map("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
+        map("n", "<leader>d", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Line diagnostics" })
+    end,
+})
