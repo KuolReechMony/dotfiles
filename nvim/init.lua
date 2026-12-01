@@ -149,3 +149,18 @@ local builtin = require("telescope.builtin")
 map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
 map("n", "<leader>fg", builtin.live_grep, { desc = "Search text in project" })
 map("n", "<leader>fb", builtin.buffers, { desc = "Open buffers" })
+
+-- Format .rs files on save
+vim.api.nvim_create_autocmd("BufWritePre", {
+    pattern = "*.rs",
+    callback = function() vim.lsp.buf.format({ async = false }) end,
+})
+
+-- Spellcheck in Markdown buffers only
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function()
+        vim.opt_local.spell = true
+        vim.opt_local.spelllang = "en_us"
+    end,
+})
