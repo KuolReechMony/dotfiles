@@ -150,6 +150,9 @@ map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
 map("n", "<leader>fg", builtin.live_grep, { desc = "Search text in project" })
 map("n", "<leader>fb", builtin.buffers, { desc = "Open buffers" })
 
+vim.pack.add({ "https://github.com/kylechui/nvim-surround" })
+require("nvim-surround").setup({})
+
 -- Format .rs files on save
 vim.api.nvim_create_autocmd("BufWritePre", {
     pattern = "*.rs",
@@ -158,7 +161,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 -- Spellcheck in Markdown buffers only
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = "markdown",
+    pattern = {"markdown", "text", "gitcommit"},
     callback = function()
         vim.opt_local.spell = true
         vim.opt_local.spelllang = "en_us"
