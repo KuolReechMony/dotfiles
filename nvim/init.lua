@@ -29,6 +29,9 @@ opt.splitbelow = true
 opt.clipboard = "unnamedplus" -- needs wl-clipboard on Wayland
 opt.mouse = "" -- disable mouse support
 
+opt.laststatus = 3 -- one statusline for the whole window layout
+opt.showmode = false -- the mode is shown in the bar instead
+
 local map = vim.keymap.set
 
 -- Keymaps
@@ -90,3 +93,25 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- Autopairs
 vim.pack.add({ "https://github.com/windwp/nvim-autopairs" })
 require("nvim-autopairs").setup({})
+
+vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
+require("lualine").setup({
+    options = {
+        theme = "auto", -- follows your colorscheme
+        globalstatus = true, -- one bar for the whole layout
+        section_separators = "",
+        component_separators = "|",
+    },
+    sections = {
+        lualine_a = { "mode" }, -- NORMAL, INSERT, ...
+        lualine_b = { { "filename", path = 1 } }, -- path relative to the current directory
+        lualine_c = { "diff" }, -- added / modified / removed lines vs git
+        lualine_x = { "diagnostics" }, -- LSP errors, warnings, info, hints
+        lualine_y = { "filetype" }, -- rust, markdown, ...
+        lualine_z = {
+            function() -- cursor position as a percent of the file
+                return math.floor(vim.fn.line(".") / vim.fn.line("$") * 100) .. "%%"
+            end,
+        },
+    },
+})
