@@ -84,3 +84,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("n", "<leader>d", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Line diagnostics" })
     end,
 })
+
+-- Plugins
+
+-- Autopairs
+vim.pack.add({ "https://github.com/windwp/nvim-autopairs" })
+require("nvim-autopairs").setup({})
