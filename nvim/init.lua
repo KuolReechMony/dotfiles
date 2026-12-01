@@ -115,3 +115,37 @@ require("lualine").setup({
         },
     },
 })
+
+-- Runs :TSUpdate after nvim-treesitter is installed or updated, so parsers match the plugin.
+-- Must be defined before vim.pack.add.
+vim.api.nvim_create_autocmd("PackChanged", {
+    callback = function(ev)
+        local d = ev.data
+        if d.spec.name == "nvim-treesitter" and (d.kind == "install" or d.kind == "update") then
+            if not d.active then vim.cmd.packadd("nvim-treesitter") end
+            vim.cmd("TSUpdate")
+        end
+    end,
+})
+
+vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" } })
+
+-- Parsers are installed in the background and only built once
+require("nvim-treesitter").install({
+    "rust", "toml", "markdown", "markdown_inline", "lua", "vim", "vimdoc",
+})
+
+-- Highlighting is not automatic on the main branch; pcall skips filetypes without a parser
+vim.api.nvim_create_autocmd("FileType", {
+    callback = function() pcall(vim.treesitter.start) end,
+})
+
+vim.pack.add({
+    "https://github.com/nvim-lua/plenary.nvim", -- helper library Telescope requires
+    { src = "https://github.com/nvim-telescope/telescope.nvim", version = "0.1.x" },
+})
+
+local builtin = require("telescope.builtin")
+map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
+map("n", "<leader>fg", builtin.live_grep, { desc = "Search text in project" })
+map("n", "<leader>fb", builtin.buffers, { desc = "Open buffers" })
