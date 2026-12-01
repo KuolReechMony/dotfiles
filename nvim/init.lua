@@ -165,7 +165,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.pack.add({
     "https://github.com/nvim-lua/plenary.nvim", -- helper library Telescope requires
-    { src = "https://github.com/nvim-telescope/telescope.nvim", version = "0.1.x" },
+    { src = "https://github.com/nvim-telescope/telescope.nvim", version = "master" },
 })
 
 local builtin = require("telescope.builtin")
