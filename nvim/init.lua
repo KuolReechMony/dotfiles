@@ -38,9 +38,10 @@ map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
 map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
 
--- Themes
+-- Themes with 'habamax' fallback
 vim.pack.add({"https://github.com/sainnhe/gruvbox-material.git"})
-vim.cmd("colorscheme gruvbox-material")
+local ok = pcall(vim.cmd, "colorscheme gruvbox-material")
+if not ok then vim.cmd("colorscheme habamax") end
 
 -- LSP
 vim.lsp.config("rust_analyzer", {
@@ -62,6 +63,19 @@ vim.diagnostic.config ({
     float = { border = "rounded" },
 })
 
+
+local function diagnostic_colors()
+    local hl = vim.api.nvim_set_hl
+    hl(0, "DiagnosticVirtualTextError", { fg = "#ff6b6b", italic = true })
+    hl(0, "DiagnosticVirtualTextWarn",  { fg = "#e0af68", italic = true })
+    hl(0, "DiagnosticVirtualTextInfo",  { fg = "#7dcfff" })
+    hl(0, "DiagnosticVirtualTextHint",  { fg = "#9ece6a" })
+end
+
+diagnostic_colors()
+
+-- Reapplies the colors if the colorscheme is changed later with :colorscheme
+vim.api.nvim_create_autocmd("ColorScheme", { callback = diagnostic_colors })
 
 -- Runs only in buffers where a server has attached
 vim.api.nvim_create_autocmd("LspAttach", {
