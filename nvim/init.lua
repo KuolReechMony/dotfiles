@@ -32,6 +32,10 @@ opt.mouse = "" -- disable mouse support
 opt.laststatus = 3 -- one statusline for the whole window layout
 opt.showmode = false -- the mode is shown in the bar instead
 
+opt.undofile = true       -- undo history persists after closing the file
+opt.confirm = true        -- prompts to save instead of failing on :q with unsaved changes
+opt.inccommand = "split"  -- previews :s substitutions live in a split
+
 local map = vim.keymap.set
 
 -- Keymaps
@@ -152,6 +156,25 @@ map("n", "<leader>fb", builtin.buffers, { desc = "Open buffers" })
 
 vim.pack.add({ "https://github.com/kylechui/nvim-surround" })
 require("nvim-surround").setup({})
+
+local augroup = vim.api.nvim_create_augroup("UserConfig", { clear = true })
+
+-- Briefly highlights yanked text
+vim.api.nvim_create_autocmd("TextYankPost", {
+    group = augroup,
+    callback = function() vim.hl.on_yank({ timeout = 200 }) end,
+})
+
+-- Restores the cursor to the position stored in the '"' mark when a file is opened
+vim.api.nvim_create_autocmd("BufReadPost", {
+    group = augroup,
+    callback = function(ev)
+        local mark = vim.api.nvim_buf_get_mark(ev.buf, '"')
+        if mark[1] > 0 and mark[1] <= vim.api.nvim_buf_line_count(ev.buf) then
+            pcall(vim.api.nvim_win_set_cursor, 0, mark)
+        end
+    end,
+})
 
 -- Format .rs files on save
 vim.api.nvim_create_autocmd("BufWritePre", {
