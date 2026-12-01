@@ -36,6 +36,8 @@ opt.undofile = true       -- undo history persists after closing the file
 opt.confirm = true        -- prompts to save instead of failing on :q with unsaved changes
 opt.inccommand = "split"  -- previews :s substitutions live in a split
 
+opt.completeopt = { "menu", "menuone", "noselect", "popup" } -- popup: shows docs beside the menu, noselect: nothing pre-selected
+
 local map = vim.keymap.set
 
 -- Keymaps
@@ -44,6 +46,8 @@ map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
 map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+map("i", "<Tab>", function() return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>" end, { expr = true })
+map("i", "<S-Tab>", function() return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>" end, { expr = true })
 
 -- Themes with 'habamax' fallback
 vim.pack.add({"https://github.com/sainnhe/gruvbox-material.git"})
@@ -57,7 +61,11 @@ vim.lsp.config("rust_analyzer", {
     root_markers = { "Cargo.toml", "rust-project.json", ".git" },
     settings = {
         ["rust-analyzer"] = {
-            check = { command = "clippy" }, -- runs on save
+            checkOnSave = true, --runs check on every save
+            check = {
+                command = "clippy",
+                allTargets = false, -- includes tests, examples and benches
+            },
         },
     },
 })
@@ -89,6 +97,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
         map("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
         map("n", "<leader>d", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Line diagnostics" })
+
+        local client = vim.lsp.get_client_by_id(ev.data.client_id)
+        if client and client:supports_method("textDocument/completion") then
+            -- The popup triggers after trigger characters like '.' and '::'
+            local triggers = client.server_capabilities.completionProvider.triggerCharacters or {}
+            for c = string.byte("a"), string.byte("z") do triggers [#triggers + 1] = string.char(c) end
+            for c = string.byte("A"), string.byte("Z") do triggers [#triggers + 1] = string.char(c) end
+            client.server_capabilities.completionProvider.triggerCharacters = triggers
+
+            vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+        end
     end,
 })
 
