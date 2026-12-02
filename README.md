@@ -11,3 +11,6 @@
 
 ## nvim 
 - Symlink `./nvim` to `~/.config/nvim`
+
+## rust cargo
+- Symlink `./.cargo/config.toml` to `~/.cargo/config.toml`

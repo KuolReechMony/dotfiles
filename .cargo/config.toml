@@ -1,0 +1,3 @@
+[build]
+# Works cause '~/.cargo/bin' is in the system path
+rustc-wrapper = "sccache"
