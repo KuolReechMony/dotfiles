@@ -36,8 +36,6 @@ opt.undofile = true       -- undo history persists after closing the file
 opt.confirm = true        -- prompts to save instead of failing on :q with unsaved changes
 opt.inccommand = "split"  -- previews :s substitutions live in a split
 
-opt.completeopt = { "menu", "menuone", "noselect", "popup" } -- popup: shows docs beside the menu, noselect: nothing pre-selected
-
 local map = vim.keymap.set
 
 -- Keymaps
@@ -46,25 +44,49 @@ map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
 map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
-map("i", "<Tab>", function() return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>" end, { expr = true })
-map("i", "<S-Tab>", function() return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>" end, { expr = true })
 
 -- Themes with 'habamax' fallback
 vim.pack.add({"https://github.com/sainnhe/gruvbox-material.git"})
 local ok = pcall(vim.cmd, "colorscheme gruvbox-material")
 if not ok then vim.cmd("colorscheme habamax") end
 
+-- Completion (blink.cmp): first item preselected, Enter accepts
+vim.pack.add({
+    { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
+})
+
+require("blink.cmp").setup({
+    keymap = { preset = "enter" },
+    completion = {
+        list = { selection = { preselect = true, auto_insert = false } },
+        documentation = { auto_show = true },
+    },
+    sources = { default = { "lsp", "path", "buffer" } },
+})
+
 -- LSP
+-- Tell every server what blink supports (snippets, resolve, etc.). Must come before enable().
+vim.lsp.config("*", {
+    capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
+
 vim.lsp.config("rust_analyzer", {
     cmd = { "rust-analyzer" },
     filetypes = { "rust" },
     root_markers = { "Cargo.toml", "rust-project.json", ".git" },
     settings = {
         ["rust-analyzer"] = {
-            checkOnSave = true, --runs check on every save
+            checkOnSave = true, -- runs check on every save
             check = {
                 command = "clippy",
                 allTargets = false, -- includes tests, examples and benches
+            },
+            cargo = { allFeatures = true },
+            procMacro = { enable = true },
+            completion = {
+                autoimport = { enable = true },
+                callable = { snippets = "fill_arguments" },
+                postfix = { enable = true },
             },
         },
     },
@@ -72,12 +94,11 @@ vim.lsp.config("rust_analyzer", {
 
 vim.lsp.enable("rust_analyzer")
 
-vim.diagnostic.config ({
+vim.diagnostic.config({
     virtual_text = true,
-    severity_text = true,
+    severity_sort = true,
     float = { border = "rounded" },
 })
-
 
 local function diagnostic_colors()
     local hl = vim.api.nvim_set_hl
@@ -89,31 +110,16 @@ end
 
 diagnostic_colors()
 
--- Reapplies the colors if the colorscheme is changed later with :colorscheme
+-- Reapply colors if the colorscheme changes later
 vim.api.nvim_create_autocmd("ColorScheme", { callback = diagnostic_colors })
 
 -- Runs only in buffers where a server has attached
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
-        map("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
-        map("n", "<leader>d", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Line diagnostics" })
-
-        local client = vim.lsp.get_client_by_id(ev.data.client_id)
-        if client and client:supports_method("textDocument/completion") then
-            -- The popup triggers after trigger characters like '.' and '::'
-            local triggers = client.server_capabilities.completionProvider.triggerCharacters or {}
-            for c = string.byte("a"), string.byte("z") do triggers [#triggers + 1] = string.char(c) end
-            for c = string.byte("A"), string.byte("Z") do triggers [#triggers + 1] = string.char(c) end
-            client.server_capabilities.completionProvider.triggerCharacters = triggers
-
-            vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-        end
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
+        vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Line diagnostics" })
     end,
-})
-
--- Plugins
-
--- Autopairs
+})-- Autopairs
 vim.pack.add({ "https://github.com/windwp/nvim-autopairs" })
 require("nvim-autopairs").setup({})
 
