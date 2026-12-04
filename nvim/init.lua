@@ -79,7 +79,7 @@ vim.lsp.config("rust_analyzer", {
             checkOnSave = true, -- runs check on every save
             check = {
                 command = "clippy",
-                allTargets = false, -- includes tests, examples and benches
+                allTargets = true, -- includes tests, examples and benches
             },
             cargo = { allFeatures = true },
             procMacro = { enable = true },
