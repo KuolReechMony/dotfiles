@@ -79,7 +79,7 @@ vim.lsp.config("rust_analyzer", {
             checkOnSave = true, -- runs check on every save
             check = {
                 command = "clippy",
-                allTargets = true, -- includes tests, examples and benches
+                allTargets = false, -- includes tests, examples and benches
             },
             cargo = { allFeatures = true },
             procMacro = { enable = true },
@@ -119,7 +119,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
         vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Line diagnostics" })
     end,
-})-- Autopairs
+})
+
+-- Autopairs
 vim.pack.add({ "https://github.com/windwp/nvim-autopairs" })
 require("nvim-autopairs").setup({})
 
