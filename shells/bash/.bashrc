@@ -30,3 +30,5 @@ eval "$(starship init bash)"
 # Initialize zoxide on each shell
 eval "$(zoxide init bash)"
 
+PATH="$PATH:$HOME/.cargo/bin/"
+export EDITOR=nvim

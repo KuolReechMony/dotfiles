@@ -1,0 +1,9 @@
+[user]
+	name = Kuol Reech
+	email = kuol2reech@gmail.com
+[init]
+    defaultBranch = main
+[core]
+	editor = nvim
+[pull]
+    rebase = false

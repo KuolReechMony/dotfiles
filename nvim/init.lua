@@ -93,6 +93,7 @@ vim.lsp.config("rust_analyzer", {
 })
 
 vim.lsp.enable("rust_analyzer")
+vim.lsp.enable("csharp_ls")
 
 vim.diagnostic.config({
     virtual_text = true,
@@ -220,7 +221,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Disable arrowkeys
 -- See https://mailslurp.com/blog/vim-hard-mode/
-local hardmode = true
+local hardmode = false
 if hardmode then
     -- Show an error message if a disabled key is pressed
     local msg = [[<cmd>echohl Error | echo "KEY DISABLED" | echohl None<CR>]]
@@ -240,3 +241,5 @@ if hardmode then
     vim.api.nvim_set_keymap('n', '<Right>', msg, { noremap = true, silent = false })
     vim.api.nvim_set_keymap('n', '<BS>', msg, { noremap = true, silent = false })
 end
+
+

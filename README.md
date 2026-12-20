@@ -1,16 +1,17 @@
 # Dotfiles
 
-## tmux
-- Symlink `./tmux/tmux.conf` to `~/.config/tmux/tmux.conf`
+## Tools
 
-## nvim
-- Symlink `./nvim/init.lua` to `~/.config/nvim/init.lua`
+- Version control = `git`. More info [here](./git/GIT.md)
+- Input remapping(laptop keyboard) = `keyd`. More info [here](./keyd/KEYD.md)
+- Terminal emulator = `kitty`. More info [here](./kitty/KITTY.md)
+- Font = `JetBrains Mono`. More info [here](./nerd-fonts/README.md)
+- Wayland compositor = `niri`. More info [here](./niri/NIRI.md)
+- Text editor = `neovim`. More info [here](./nvim/NVIM.md)
+- Command shell = `fish` | `bash`. More info [here](./shells/)
+- Prompt engine = `starship`. More info [here](./starship/STARSHIP.md)
+- Terminal multiplexer = `tmux`. More info [here](./tmux/TMUX.md)
 
-## starship
-- Symlink `./starship/starship.toml` to `~/.config/starship.toml`
+## Programming languages
 
-## nvim 
-- Symlink `./nvim` to `~/.config/nvim`
-
-## rust cargo
-- Symlink `./.cargo/config.toml` to `~/.cargo/config.toml`
+- Rust = `cargo`. More info [here](./.cargo/CARGO.md)

@@ -1,4 +1,15 @@
-# Set up
+# Nerd Fonts
 
-# On Fedora
-- Copy all the `.ttf` files to `./.local/share/fonts`
+- [Nerd fonts website](https://www.nerdfonts.com/)
+- [Official JetBrainsMono README](./JetbrainsMono-README.md)
+
+## Set up
+
+### Requirements
+
+- Download and extract the font files to `./dotfiles/nerd-fonts/JetBrainsMono/`
+
+### Installation
+
+- Copy all the font files to system fonts directory:
+    `cp ./dotfiles/nerd-fonts/JetBrainsMono/*.ttf ~/.local/share/fonts/.`

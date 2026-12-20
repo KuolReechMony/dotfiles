@@ -1,4 +1,4 @@
-# Starship commandline promt configuration
+# Starship commandline prompt configuration
 # Documentation found at https://starship.rs/config
 
 ## Default configuration
@@ -6,25 +6,40 @@
 # Get editor completions based on the config schema
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Inserts a blank line between shell prompts
-add_newline = true
+format = """
+$directory\
+$git_branch\
+$git_status\
+$rust\
+$package\
+$line_break\
+$character"""
 
-# Replace the '>' symbol in the prompt with '$'
-[character] # The name of the module we are configuring is 'character'
-success_symbol = '[|](bold green)'
+right_format = """
+$jobs\
+$cmd_duration\
+$status"""
 
-# Disable the package module, hiding it from the prompt conpletely
+[cmd_duration]
+min_time = 500
+show_milliseconds = true
+
+[jobs]
+symbol = "✦"
+threshold = 1
+
+[status]
+disabled = false
+format = "[$symbol$status]($style)"
+symbol = "✘ "
+
+[rust]
+format = " [🦀 $version]($style)"
+style = "bold red"
+
 [package]
-disabled = true
+format = " [📦 $version]($style)"
+style = "bold green"
 
-## Custom configurations
-
-# Battery
-[[battery.display]]
-threshold = 20
-style = 'red'
-
-# Memory
-[memory_usage]
-disabled = false # Module is disabled by default
-threshold = 80 # Hide memory usage unless it exceeds threshold
+[directory]
+truncation_length = 3
