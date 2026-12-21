@@ -2,14 +2,15 @@
 
 ## Set up
 
-### Requirements
+### Installation
 
 - Install via `dnf install niri`
 - More [here](https://github.com/niri-wm/niri/wiki/Getting-Started)
 
 ### Configuration
 
-- `ln -s ./dotfiles/niri/config.kdl ~/.config/niri/config.kdl`
+- Link the actual configuration file to the target location:
+    `ln -s --backup "$PWD/dotfiles/niri/config.kdl" ~/.config/niri/config.kdl`
 
 ### Clean up
 

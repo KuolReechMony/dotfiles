@@ -14,5 +14,5 @@
 
 - Run setup with: `dms setup`
 - Check setup with: `dms doctor`
-- Link the actual config file to the target location with:
-    `ln ./dotfiles/kitty/kitty.conf ~/.config/kitty/kitty.conf`
+- Link the actual configuration file to the target location with:
+    `ln -s --backup "$PWD/dotfiles/kitty/kitty.conf" ~/.config/kitty/kitty.conf`

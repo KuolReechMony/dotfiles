@@ -2,7 +2,7 @@ fish_add_path -g ~/.local/bin ~/.cargo/bin
 set -gx EDITOR nvim
 
 if status is-interactive
-    fish_config  theme choose catppucin-frappe --color-theme=dark
+    fish_config  theme choose catppuccin-frappe --color-theme=dark
 
     # Set fish greeting to empty
     set -g fish_greeting

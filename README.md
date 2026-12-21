@@ -11,6 +11,7 @@
 - Command shell = `fish` | `bash`. More info [here](./shells/)
 - Prompt engine = `starship`. More info [here](./starship/STARSHIP.md)
 - Terminal multiplexer = `tmux`. More info [here](./tmux/TMUX.md)
+- Desktop shell = `dms`. More info [here](./dms/DMS.md)
 
 ## Programming languages
 

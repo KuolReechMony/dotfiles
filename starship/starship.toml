@@ -26,19 +26,14 @@ show_milliseconds = true
 
 [jobs]
 symbol = "✦"
-threshold = 1
-
-[status]
-disabled = false
-format = "[$symbol$status]($style)"
-symbol = "✘ "
+symbol_threshold = 1
 
 [rust]
-format = " [🦀 $version]($style)"
+format = "[🦀 $version]($style)"
 style = "bold red"
 
 [package]
-format = " [📦 $version]($style)"
+format = "[📦 $version]($style)"
 style = "bold green"
 
 [directory]

@@ -9,8 +9,9 @@
     1. rustup: `rustup --version`
     2. cargo: `cargo --version`
     3. rustc: `rustc --version`
+- Need to install `sccache` via `dnf install sccache`
 
 ### Configuration
 
 - Link the actual configuration file to the target location:
-    `ln -s ./dotfiles/.cargo/config.toml ~/.cargo/config.toml`
+    `ln -s --backup "$PWD/dotfiles/.cargo/config.toml" ~/.cargo/config.toml`

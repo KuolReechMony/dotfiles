@@ -5,10 +5,12 @@
 ### Requirements
 
 - Needs the following installed:
-    __niri__: Installed with `dnf install niri` and checked with `niri --version`
-    __dms__: Installed with `dnf install dms && dms setup`
+    1. `niri`: Installation [here](../niri/NIRI.md) and verify with `niri --version`
+    2. `dms`: Installation [here](../dms/DMS.md) and verify with `dms doctor`
+    3. `Nerd Fonts`: Installation [here](../nerd-fonts/README.md) and verify with `fc-list : family | grep -i "nerd"`
 
 ### Installation
 
-- Link the config to the target path:
-    `ln ./dotfiles/kitty/kitty.conf ~/.config/kitty/kitty.conf`
+- Link the configuration to the target path:
+    `mkdir ~/.config/kitty/`
+    `ln -s --backup "$PWD/dotfiles/kitty/kitty.conf" ~/.config/kitty/kitty.conf`

@@ -1,3 +1,2 @@
 [build]
-# Requires '~/.cargo/bin' to be in the $PATH
 rustc-wrapper = "sccache"

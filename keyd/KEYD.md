@@ -1,6 +1,6 @@
 # Keyd
 
-- Found [here](`https://github.com/rvaiya/keyd`)
+- Found [here](https://github.com/rvaiya/keyd)
 
 ## Set up
 
@@ -13,7 +13,8 @@
 
 - Check that the binary (`keyd`) has been added to the correct path:
     `which keyd`
-- Link the config to the target path:
-    `ln -s ./dotfiles/keyd/default.conf /etc/keyd/default.conf`
+- Link the configuration to the target path:
+    `mkdir /etc/keyd/` 
+    `ln -s --backup "$PWD/dotfiles/keyd/default.conf" /etc/keyd/default.conf`
 - Make the `keyd daemon` start on startup:
     `systemctl enable --now keyd`

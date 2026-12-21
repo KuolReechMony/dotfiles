@@ -12,5 +12,6 @@
 
 ### Configuration
 
-- Link the actual config file to the target path:
-    `ln -s ./dotfiles/tmux/tmux.conf ~/.config/tmux/tmux.conf`
+- Link the actual configuration file to the target path:
+    `mkdir ~/.config/tmux`
+    `ln -s --backup "$PWD/tmux/tmux.conf" ~/.config/tmux/tmux.conf`

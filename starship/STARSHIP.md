@@ -4,13 +4,16 @@
 
 ## Set up
 
-## Requirements
+### Requirements
 
-- No requirements
+- Needs `rust` and `cargo`. Installation [here](../.cargo/CARGO.md) and verify with `rustc --version && cargo --version`
 
-## Installation
+### Installation
 
-1. Git clone the project to `./dotfiles/starship/repo/starship/` and `cd ./dotfiles/starship/repo/starship/`
-2. Install via `cargo install starship --locked` which puts it in `~/.cargo/bin`
-3. Check with:
-    `which starship`
+1. Install via `cargo install starship --locked` which puts it in `~/.cargo/bin`
+2. Check via `which starship`
+
+### Configuration
+
+- Link the actual configuration file to the target location:
+    `ln -s  "$PWD/starship/starship.toml" ~/.config/starship.toml`

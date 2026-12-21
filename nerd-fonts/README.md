@@ -1,7 +1,7 @@
 # Nerd Fonts
 
 - [Nerd fonts website](https://www.nerdfonts.com/)
-- [Official JetBrainsMono README](./JetbrainsMono-README.md)
+- [Official JetBrains Mono README](./JetbrainsMono-README.md)
 
 ## Set up
 
