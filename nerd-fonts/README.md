@@ -7,12 +7,12 @@
 
 ### Requirements
 
-- Download and extract the font files to `./dotfiles/nerd-fonts/JetBrainsMono/`
+- Download and extract the font files to `./nerd-fonts/JetBrainsMono/`
 
 ### Installation
 
 - Copy all the font files to system fonts directory:
     `mkdir -p ~/.local/share/fonts`
-    `cp ./dotfiles/nerd-fonts/JetBrainsMono/*.ttf ~/.local/share/fonts/.`
+    `cp ./nerd-fonts/JetBrainsMono/*.ttf ~/.local/share/fonts/.`
 - Refresh fonts cache:
     `fc-cache -f`

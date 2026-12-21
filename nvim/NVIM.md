@@ -20,5 +20,4 @@
 ### Configuration
 
 - Link the configuration file to the target location:
-    `mkdir ~/.config/nvim`
     `ln -sT --backup "$PWD/nvim" ~/.config/nvim` (run command from `./dotfiles`)

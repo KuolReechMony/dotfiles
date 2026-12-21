@@ -6,7 +6,7 @@
 
 ### Requirements
 
-- Needs `JetBrainsMono Nerd Font` installed. Verify with `fc-match "JetBrainsMono Nerd"`
+- Needs `JetBrainsMono Nerd Font` installed. Verify with `fc-list : family | grep -i "JetBrainsMono Nerd"`
 
 ### Installation
 
@@ -18,4 +18,4 @@
 ### Configuration
 
 - Link the actual configuration file to the target location:
-    `ln -s "$PWD/starship/starship.toml" ~/.config/starship.toml` (run command from `./dotfiles`)
+    `ln -s --backup "$PWD/starship/starship.toml" ~/.config/starship.toml` (run command from `./dotfiles`)
