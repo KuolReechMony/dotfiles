@@ -1,4 +1,3 @@
-
 ## Tools
 
 - Version control = `git`. More info [here](./git/GIT.md)
@@ -16,10 +15,9 @@
 
 - Rust = `cargo`. More info [here](./.cargo/CARGO.md)
 
-## Commands line applications
+## Command-line applications
 
-- `eza` (cd alternative), `zoxide` (ls alternative), `fd-find` (find alternative), `ripgrep` (grep alternative)
-- `htop`, `fzf`, `wl-clipboard`
+- Installed via `dnf`: `eza` (ls alternative), `zoxide` (cd alternative), `fd-find` (find alternative), `ripgrep` (grep alternative), `htop`, `fzf`, `wl-clipboard`
 
 ## Applications
 

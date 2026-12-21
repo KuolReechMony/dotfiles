@@ -14,4 +14,4 @@
 ### Configuration
 
 - Link the actual configuration file to the target location:
-    `ln -s --backup "$PWD/dotfiles/.cargo/config.toml" ~/.cargo/config.toml`
+    `ln -s --backup "$PWD/.cargo/config.toml" ~/.cargo/config.toml` (run command from `./dotfiles`)

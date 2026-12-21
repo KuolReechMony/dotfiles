@@ -15,6 +15,6 @@
     `which keyd`
 - Link the configuration to the target path:
     `mkdir /etc/keyd/` 
-    `ln -s --backup "$PWD/dotfiles/keyd/default.conf" /etc/keyd/default.conf`
+    `ln -s --backup "$PWD/keyd/default.conf" /etc/keyd/default.conf` (run command from `./dotfiles`)
 - Make the `keyd daemon` start on startup:
     `systemctl enable --now keyd`

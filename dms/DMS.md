@@ -16,3 +16,4 @@
 
 - Run setup with: `dms setup`
 - Check setup with: `dms doctor`
+- Enable startup behavior with: `systemctl --user add-wants niri.service dms`
