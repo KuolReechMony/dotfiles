@@ -12,4 +12,7 @@
 ### Installation
 
 - Copy all the font files to system fonts directory:
+    `mkdir -p ~/.local/share/fonts`
     `cp ./dotfiles/nerd-fonts/JetBrainsMono/*.ttf ~/.local/share/fonts/.`
+- Refresh fonts cache:
+    `fc-cache -f`

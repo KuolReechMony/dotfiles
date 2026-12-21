@@ -8,11 +8,11 @@
 
 ### Installation
 
-- Installed with `dnf install dms xwayland-satellite wl-clipboard`
+- Installed with:
+    `dnf copr enable duxlabs/dms`
+    `dnf install dms xwayland-satellite wl-clipboard`
 
 ## Configuration
 
 - Run setup with: `dms setup`
 - Check setup with: `dms doctor`
-- Link the actual configuration file to the target location with:
-    `ln -s --backup "$PWD/dotfiles/kitty/kitty.conf" ~/.config/kitty/kitty.conf`

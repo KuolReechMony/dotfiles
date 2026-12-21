@@ -17,8 +17,7 @@ $character"""
 
 right_format = """
 $jobs\
-$cmd_duration\
-$status"""
+$cmd_duration"""
 
 [cmd_duration]
 min_time = 500
@@ -29,7 +28,7 @@ symbol = "✦"
 symbol_threshold = 1
 
 [rust]
-format = "[🦀 $version]($style)"
+format = "[🦀 $version]($style) "
 style = "bold red"
 
 [package]

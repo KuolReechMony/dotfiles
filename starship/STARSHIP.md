@@ -6,14 +6,16 @@
 
 ### Requirements
 
-- Needs `rust` and `cargo`. Installation [here](../.cargo/CARGO.md) and verify with `rustc --version && cargo --version`
+- Needs `JetBrains Mono Nerd Font` installed. Verify with `fc-match "JetBrains Mono"`
 
 ### Installation
 
-1. Install via `cargo install starship --locked` which puts it in `~/.cargo/bin`
+1. Install:
+    `dnf copr enable atim/starship`
+    `dnf install starship`
 2. Check via `which starship`
 
 ### Configuration
 
 - Link the actual configuration file to the target location:
-    `ln -s  "$PWD/starship/starship.toml" ~/.config/starship.toml`
+    `ln -s  "$PWD/dotfiles/starship/starship.toml" ~/.config/starship.toml`
