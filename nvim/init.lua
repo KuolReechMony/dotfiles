@@ -190,7 +190,7 @@ local augroup = vim.api.nvim_create_augroup("UserConfig", { clear = true })
 -- Briefly highlights yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = augroup,
-    callback = function() vim.hl.on_yank({ timeout = 200 }) end,
+    callback = function() vim.hl.hl_op({highgroup ='Visual', timeout = 200}) end,
 })
 
 -- Restores the cursor to the position stored in the '"' mark when a file is opened
