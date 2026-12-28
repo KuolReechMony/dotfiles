@@ -4,7 +4,7 @@
 
 ### Requirements
 
-- Need `zoxide` and `starship` installed. Verify with `zoxide --version && starship --version`
+- Need `tmux`, `zoxide` and `starship` installed. Verify with `tmux --version && zoxide --version && starship --version`
 
 ### Installation
 
@@ -15,6 +15,6 @@
 - Link the actual configuration file to the target location:
     `ln -s --backup "$PWD/shells/bash/.bashrc" ~/.bashrc` (run command from `./dotfiles`)
     `mkdir -p ~/.config/fish/`
-    `ln -s --backup "$PWD/shells/fish/config.fish" ~/.config/fish/config.fish` (run command from `./dotfiles`)
+    `ln -sT "$PWD/shells/fish" ~/.config/fish` (run command from `./dotfiles`)
 - For `fish`, verify the theme by:
     `fish_config theme list`
