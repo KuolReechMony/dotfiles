@@ -3,3 +3,5 @@ nerd-fonts/JetBrainsMono/
 
 # Compiled dictionary files (binary)
 nvim/spell/*.spl
+
+/shells/fish/fish_variables*
