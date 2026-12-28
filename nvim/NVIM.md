@@ -21,3 +21,7 @@
 
 - Link the configuration file to the target location:
     `ln -sT --backup "$PWD/nvim" ~/.config/nvim` (run command from `./dotfiles`)
+
+## Usage
+
+- The key bindings are defined [here](./KEYBINDS.md)

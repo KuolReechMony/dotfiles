@@ -210,14 +210,35 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     callback = function() vim.lsp.buf.format({ async = false }) end,
 })
 
--- Spellcheck in Markdown buffers only
+-- Spellcheck
+local spell_dir = vim.fn.stdpath("config") .. "/spell"
+local name = vim.bo.filetype == "rust" and "rust" or "en"
+
+vim.fn.mkdir(spell_dir, "p")
+-- Rebuilds the compiled dictionary at startup if needed
+local add = spell_dir .. "/en.utf-8.add"
+if vim.fn.filereadable(add) == 1
+    and vim.fn.getftime(add) > vim.fn.getftime(add .. ".spl") then
+    vim.cmd("silent mkspell! " .. vim.fn.fnameescape(add))
+end
+
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = {"markdown", "text", "gitcommit"},
+    pattern = { "markdown", "text", "gitcommit", "rust" },
     callback = function()
         vim.opt_local.spell = true
         vim.opt_local.spelllang = "en_us"
+        vim.opt_local.spelloptions:append("camel") -- check CamelCase parts separately
+        vim.opt_local.spellfile = spell_dir .. "/" .. name .. ".utf-8.add"
     end,
 })
+
+-- Commands (normal mode, cursor on the word)
+-- 'zg' add to the dictionary
+-- 'zug' undo add to the dictionary
+-- 'zw' mark as misspelled
+-- 'z=' suggest corrections
+-- ']s' / '[s' next / previous mispelling
+
 
 -- Disable arrowkeys
 -- See https://mailslurp.com/blog/vim-hard-mode/

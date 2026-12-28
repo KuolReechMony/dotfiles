@@ -1,1 +1,5 @@
+# The actual font files
 nerd-fonts/JetBrainsMono/
+
+# Compiled dictionary files (binary)
+nvim/spell/*.spl
